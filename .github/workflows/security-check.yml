@@ -1,0 +1,72 @@
+name: Security & Quality Check
+
+on:
+  pull_request:
+    branches: [main, next]
+  push:
+    branches: [next]
+
+jobs:
+  security-scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Secret Scanner (TruffleHog)
+        uses: trufflesecurity/trufflehog@main
+        with:
+          extra_args: --only-verified
+
+      - name: Path Leak Scanner
+        run: |
+          echo "Checking for leaked absolute paths..."
+          FAILED=0
+
+          # Check for /home/ paths (developer machines)
+          if grep -rn '/home/' scripts/ docs/ configs/ 2>/dev/null; then
+            echo "::error::LEAKED /home/ PATHS FOUND"
+            FAILED=1
+          fi
+
+          # Check for Tailscale/internal IPs
+          if grep -rn '100\.\(120\|69\|113\)' scripts/ docs/ configs/ 2>/dev/null; then
+            echo "::error::LEAKED INTERNAL IPs FOUND"
+            FAILED=1
+          fi
+
+          # Check for /mnt/ paths (NAS/NVMe mounts)
+          if grep -rn '/mnt/' scripts/ docs/ configs/ 2>/dev/null; then
+            echo "::error::LEAKED MOUNT PATHS FOUND"
+            FAILED=1
+          fi
+
+          # Check for company internal directory names
+          if grep -rn 'INTELMEDICA-COMP\|SECSOLS-COMPANY' scripts/ docs/ configs/ 2>/dev/null; then
+            echo "::error::LEAKED INTERNAL DIR NAMES FOUND"
+            FAILED=1
+          fi
+
+          # Check for UUID-like API keys (8-4-4-4-12 pattern)
+          if grep -rn '[0-9a-f]\{8\}-[0-9a-f]\{4\}-[0-9a-f]\{4\}-[0-9a-f]\{4\}-[0-9a-f]\{12\}' scripts/ 2>/dev/null; then
+            echo "::error::POSSIBLE API KEY (UUID) FOUND IN SCRIPTS"
+            FAILED=1
+          fi
+
+          if [ $FAILED -eq 1 ]; then
+            echo "::error::SECURITY CHECK FAILED — fix leaked data before merging"
+            exit 1
+          fi
+
+          echo "✓ All path/IP/key checks passed"
+
+      - name: Python Lint
+        run: |
+          pip install ruff
+          ruff check scripts/ --select E,F,W --ignore E501
+
+      - name: Python Syntax Check
+        run: |
+          for f in scripts/*.py; do
+            python3 -m py_compile "$f" || exit 1
+          done
+          echo "✓ All scripts pass syntax check"

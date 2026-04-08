@@ -1,0 +1,41 @@
+# Data (large files)
+data/
+prep/
+results/
+*.wav
+*.mp3
+*.ogg
+*.parquet
+*.jsonl
+
+# Environment
+.env
+.env.local
+.venv/
+.venv-tts/
+__pycache__/
+*.pyc
+
+# Models
+*.bin
+*.safetensors
+*.gguf
+*.pt
+*.onnx
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Logs
+*.log
+nohup.out
+
+# Checkpoints
+scripts/.upload_16khz_checkpoint.json
+scripts/.upload_shards_checkpoint.json
+scripts/.fix_upload_16khz_checkpoint.json

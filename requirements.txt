@@ -1,0 +1,37 @@
+# Core dependencies
+requests>=2.31.0
+tqdm>=4.66.0
+lxml>=5.0.0
+
+# HuggingFace ecosystem
+datasets>=3.3.0
+huggingface_hub>=0.28.0
+transformers>=4.48.0
+
+# Audio processing
+soundfile>=0.13.1
+librosa>=0.10.2
+scipy>=1.11.0
+
+# ML / Training (for TTS synthesis and optional LLM)
+torch>=2.0.0
+torchaudio>=2.0.0
+
+# Evaluation
+jiwer>=3.1.0
+
+# Optional: LoRA fine-tuning
+peft>=0.14.0
+accelerate>=1.3.0
+
+# Optional: Train/val/test splitting
+scikit-learn>=1.3.0
+
+# Optional: Typo fixing
+pandas>=2.0.0
+
+# Optional: TTS synthesis
+# pip install kokoro  (not on PyPI -- install from GitHub)
+
+# Optional: Faster HF uploads
+# pip install hf_transfer

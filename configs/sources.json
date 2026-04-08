@@ -1,0 +1,77 @@
+{
+  "term_sources": [
+    {
+      "name": "UMLS/SNOMED CT",
+      "url": "https://uts-ws.nlm.nih.gov/rest/",
+      "auth": "api_key",
+      "env_var": "UMLS_API_KEY",
+      "script": "collect_terms_snomed.py",
+      "description": "Clinical findings, procedures, body structures, substances, observable entities"
+    },
+    {
+      "name": "RxNorm",
+      "url": "https://rxnav.nlm.nih.gov/REST/",
+      "auth": "none",
+      "script": "collect_terms_v2.py",
+      "description": "Drug names (generic, brand, dosage forms, interactions)"
+    },
+    {
+      "name": "DailyMed",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/",
+      "auth": "none",
+      "script": "collect_terms_dailymed.py",
+      "description": "Natural-language phrases from drug labels (indications, side effects, dosage)"
+    },
+    {
+      "name": "openFDA",
+      "url": "https://api.fda.gov/",
+      "auth": "optional_key",
+      "env_var": "FDA_API_KEY",
+      "script": "collect_terms_v2.py",
+      "description": "Drug labels, adverse events, active ingredients"
+    },
+    {
+      "name": "MeSH",
+      "url": "https://id.nlm.nih.gov/mesh/sparql",
+      "auth": "none",
+      "script": "collect_terms_mesh.py",
+      "description": "Medical Subject Headings descriptors and synonyms via SPARQL"
+    },
+    {
+      "name": "NCI Thesaurus",
+      "url": "https://api-evsrest.nci.nih.gov/api/v1/",
+      "auth": "none",
+      "script": "collect_terms_nci.py",
+      "description": "Oncology terms, cancer types, chemo drugs, side effects, staging"
+    },
+    {
+      "name": "HCPCS",
+      "url": "https://clinicaltables.nlm.nih.gov/api/hcpcs/v3/search",
+      "auth": "none",
+      "script": "collect_terms_hcpcs.py",
+      "description": "Healthcare procedure codes (Level II) and descriptions"
+    },
+    {
+      "name": "LOINC",
+      "url": "https://clinicaltables.nlm.nih.gov/fhir/R4/",
+      "auth": "none",
+      "script": "collect_terms_v2.py",
+      "description": "Lab test names and codes"
+    },
+    {
+      "name": "ICD-10-CM",
+      "url": "https://www.cms.gov/medicare/coding-billing/icd-10-codes",
+      "auth": "download",
+      "script": "collect_terms_v2.py",
+      "description": "Diagnosis codes and descriptions"
+    }
+  ],
+  "tts_model": {
+    "name": "Kokoro",
+    "params": "82M",
+    "voices": 19,
+    "accents": ["en-us", "en-gb", "en-in"],
+    "output_sample_rate": 16000,
+    "vram_requirement": "4GB"
+  }
+}
