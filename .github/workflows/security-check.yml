@@ -8,7 +8,7 @@ on:
 
 jobs:
   security-scan:
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.CI_RUNNER || 'intelmedica-org-runners' }}
     steps:
       - uses: actions/checkout@v4
 
